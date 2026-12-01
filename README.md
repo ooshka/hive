@@ -83,7 +83,9 @@ installs tools — that stays manual (see `REQUIREMENTS.md`). Rust and the
 `wasm32-wasip1` target are required to build and link the Hive Zellij plugin.
 `install.sh` also grants `hive-orchestrator` its Zellij permissions
 (`ReadCliPipes`, `ReadApplicationState`, `ChangeApplicationState`) directly in
-`~/.cache/zellij/permissions.kdl` — it's loaded as a headless background
+Zellij's permission cache (`~/.cache/zellij/permissions.kdl` on Linux or
+`~/Library/Caches/org.Zellij-Contributors.Zellij/permissions.kdl` on macOS) —
+it's loaded as a headless background
 plugin (`load_plugins` in `zellij/config.kdl`), so there's no pane for
 Zellij's interactive permission prompt to render into. `./uninstall.sh`
 removes the links and the source block (restoring any `.bak`).

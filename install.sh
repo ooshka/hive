@@ -105,7 +105,11 @@ build_plugin() {
 # loaded as a headless background plugin (no pane to answer the interactive
 # prompt from), so this must be pre-seeded rather than accepted on first run.
 preseed_permissions() {
-  local cache="$HOME/.cache/zellij/permissions.kdl"
+  local cache
+  case "$(uname -s)" in
+    Darwin) cache="$HOME/Library/Caches/org.Zellij-Contributors.Zellij/permissions.kdl" ;;
+    *)      cache="$HOME/.cache/zellij/permissions.kdl" ;;
+  esac
   local plugin_path="$ZELLIJ_PLUGIN_DIR/hive-orchestrator.wasm"
   python3 "$REPO/hivelib/zellij_permissions.py" "$cache" "$plugin_path"
   green "  + granted hive-orchestrator permissions in $cache"
