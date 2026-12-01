@@ -3,6 +3,9 @@
 
 default_shell "bash"
 
+// Keep Ctrl-q quitting the session immediately on Zellij 0.46 and later.
+on_quit "quit"
+
 // Don't serialize sessions for resurrection. Closing a session ends it cleanly
 // instead of leaving an "(EXITED - attach to resurrect)" stub that resurrects
 // into a broken single-pane shell. (Detached *live* sessions are unaffected.)
