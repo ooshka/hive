@@ -51,11 +51,12 @@ and focus existing panes without launching temporary command panes.
 | `hivelib/projects.py`   | project-root scanning, name sanitisation |
 | `hivelib/zellij.py`     | thin zellij CLI wrappers (sessions, rename-pane, new-pane) |
 | `hivelib/picker.py`     | shared fzf wrapper (open / close) |
+| `hivelib/todo.py`       | `Alt-t` todo pane: shorthand routing to the `todo` CLI, everything else to headless claude |
 | `hivelib/zellij_permissions.py` | pre-seeds `hive-orchestrator`'s permission grant for `install.sh` |
 | `plugins/hive-orchestrator` | Rust/WASM Zellij plugin for assistant/editor split focus |
 
 Subcommands: `pane` (layout launcher), `tab` (named tab focus), `open`
-(shell-side), and `close` (in-zellij, bound to `Alt-w`). The
+(shell-side), `close` (in-zellij, bound to `Alt-w`), and `todo` (bound to `Alt-t`). The
 zellij config calls `hive` directly — e.g. the layout runs
 `command "hive"  args "assistant"`.
 Because `hive` resolves the repo from its symlink, only `bin/hive` is symlinked;
@@ -110,7 +111,7 @@ Inside a session:
 | `Alt-2` | focus the live editor pane; uses the editor tab when not split |
 | `Alt-3` | focus git (lazygit) tab |
 | `Alt-f` | toggle focused pane fullscreen |
-| `Alt-t` | floating todo list overview (`todo` from ooshka/tooling); any key closes it |
+| `Alt-t` | floating todo pane (`todo` from ooshka/tooling): `+1/2/3 <text>` add, `- <id>` done, `<id> p1/2/3` priority, anything else goes to a headless `claude --model haiku` with the todo skill; changed lines highlight green; `Esc` closes |
 | `Alt-w` | **close** the current project, switching to another live one (stays in zellij) |
 | `Alt-d` | detach (session keeps running in the background) |
 | `Ctrl-q` | quit zellij entirely (drops to a shell) |

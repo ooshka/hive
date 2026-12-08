@@ -78,10 +78,10 @@ keybinds {
         }
         bind "Alt f" { ToggleFocusFullscreen; }
 
-        // Alt-t -> floating overview of the todo list; any key closes it.
+        // Alt-t -> floating todo pane: the list plus an input line; Esc closes it.
         // Needs the `todo` CLI on PATH (ooshka/tooling).
         bind "Alt t" {
-            Run "bash" "-c" "if command -v todo >/dev/null; then todo; else echo 'todo is not on PATH (install ooshka/tooling)'; fi; read -rsn1" {
+            Run "hive" "todo" {
                 floating true
                 close_on_exit true
                 name "todo"

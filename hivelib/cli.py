@@ -8,6 +8,7 @@ Subcommands:
   tab <name>                  focus a named tab
   open [query]                open/attach a project session (run from a shell)
   close                       close current project, stay in zellij (Alt-w)
+  todo                        floating todo pane (Alt-t)
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import os
 import sys
 import time
 
-from . import assistants, projects, zellij
+from . import assistants, projects, todo, zellij
 from .picker import fzf
 from .util import run
 
@@ -110,6 +111,10 @@ def cmd_close(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_todo(args: argparse.Namespace) -> int:
+    return todo.main()
+
+
 # ── dispatch ─────────────────────────────────────────────────────────────────
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
@@ -142,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     o.set_defaults(func=cmd_open)
 
     sub.add_parser("close", help="close current project, stay in zellij").set_defaults(func=cmd_close)
+    sub.add_parser("todo", help="floating todo pane (Alt-t)").set_defaults(func=cmd_todo)
 
     args = p.parse_args(argv)
     func = getattr(args, "func", None)
