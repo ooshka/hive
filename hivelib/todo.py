@@ -35,11 +35,13 @@ def parse_shorthand(line: str) -> list[str] | None:
 
 
 def model_argv(request: str) -> list[str]:
-    return ["claude", "-p", "--model", MODEL,
-            "--allowedTools", "Bash(todo:*)",
+    # The prompt goes before the flags: --allowedTools takes a variable number
+    # of values and would otherwise consume the prompt as a tool name.
+    return ["claude", "-p",
             f"/todo {request}\n\nYou are running headless: nobody can answer a "
             "question. If a request is ambiguous, change nothing and say which "
-            "items matched. Reply with one short line."]
+            "items matched. Reply with one short line.",
+            "--model", MODEL, "--allowedTools", "Bash(todo:*)"]
 
 
 def _run(argv: list[str]) -> tuple[bool, str]:
