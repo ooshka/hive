@@ -23,7 +23,7 @@ Tab 1 [assistant] Tab 2 [edit]   Tab 3 [git]
 |------|------|
 | `bin/hive`                  | the one entry point (symlinked onto PATH); resolves the repo and dispatches to `hivelib` |
 | `hivelib/`                  | the logic, as a small Python package (one concern per module) — see [Architecture](#architecture) |
-| `zellij/config.kdl`         | base config: `Alt-1..3` tab jumps, `Alt-s` editor split, `Alt-w` close, `Alt-d` detach |
+| `zellij/config.kdl`         | base config: `Alt-1..3` tab jumps, `Alt-s` editor split, `Alt-t` todo overview, `Alt-w` close, `Alt-d` detach |
 | `zellij/layouts/agent.kdl`  | the three-tab layout (each tab launched via `hive pane`) |
 | `plugins/hive-orchestrator` | Zellij plugin for moving/focusing the live editor pane without helper panes |
 | `shell/agent-workflow.sh`   | sourced from `~/.bashrc`: PATH, `EDITOR`, fzf, `lg`/`agent` aliases, `PROJ_ROOTS` |
@@ -110,6 +110,7 @@ Inside a session:
 | `Alt-2` | focus the live editor pane; uses the editor tab when not split |
 | `Alt-3` | focus git (lazygit) tab |
 | `Alt-f` | toggle focused pane fullscreen |
+| `Alt-t` | floating todo list overview (`todo` from ooshka/tooling); any key closes it |
 | `Alt-w` | **close** the current project, switching to another live one (stays in zellij) |
 | `Alt-d` | detach (session keeps running in the background) |
 | `Ctrl-q` | quit zellij entirely (drops to a shell) |

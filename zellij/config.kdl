@@ -78,6 +78,20 @@ keybinds {
         }
         bind "Alt f" { ToggleFocusFullscreen; }
 
+        // Alt-t -> floating overview of the todo list; any key closes it.
+        // Needs the `todo` CLI on PATH (ooshka/tooling).
+        bind "Alt t" {
+            Run "bash" "-c" "if command -v todo >/dev/null; then todo; else echo 'todo is not on PATH (install ooshka/tooling)'; fi; read -rsn1" {
+                floating true
+                close_on_exit true
+                name "todo"
+                width "70%"
+                height "60%"
+                x "15%"
+                y "15%"
+            }
+        }
+
         // Alt-d -> detach (leave the session running in the background).
         bind "Alt d" { Detach; }
 
