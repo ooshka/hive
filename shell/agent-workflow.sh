@@ -14,7 +14,13 @@ export EDITOR=nvim
 export VISUAL=nvim
 
 # fzf shell integration (completion + Ctrl-T / Ctrl-R / Alt-C)
-command -v fzf >/dev/null && eval "$(fzf --bash)"
+if command -v fzf >/dev/null; then
+    if fzf --bash >/dev/null 2>&1; then
+        eval "$(fzf --bash)"
+    elif [ -r /usr/share/doc/fzf/examples/key-bindings.bash ]; then
+        . /usr/share/doc/fzf/examples/key-bindings.bash
+    fi
+fi
 
 alias lg='lazygit'
 alias agent='zellij --layout agent'   # ad-hoc agent workspace in $PWD
