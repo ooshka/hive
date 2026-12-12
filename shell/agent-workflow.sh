@@ -21,9 +21,11 @@ alias agent='zellij --layout agent'   # ad-hoc agent workspace in $PWD
 # Everything is the `hive` CLI (run `hive --help`). Bare `hive` opens the project
 # switcher; the rest are zellij keybinds (Alt-s/w).
 
-# Project roots for `hive` (colon-separated); default is ~/projects.
-# Override per-machine by uncommenting / editing:
-# export PROJ_ROOTS="$HOME/projects:/mnt/c/Users/$USER/IdeaProjects"
+# Project roots for `hive`/`switch` (colon-separated). Include the conventional
+# Windows project directory when running under WSL.
+if [ -d /mnt/c/Projects ]; then
+  export PROJ_ROOTS="$HOME/projects:/mnt/c/Projects"
+fi
 #
 # Assistant tab initially expanded pane: claude or codex. Default: claude.
 # export HIVE_AGENT_DEFAULT=claude
